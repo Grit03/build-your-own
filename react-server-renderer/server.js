@@ -3,22 +3,20 @@ const path = require('path');
 const React = require('react');
 const ReactDOMServer = require('react-dom/server');
 const App = require('./src/App').default;
-const { createDogBreedsResource } = require('./src/DogBreeds');
 
 const app = express();
 
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/', (req, res) => {
-  const dogBreedsResource = createDogBreedsResource();
   const { pipe } = ReactDOMServer.renderToPipeableStream(
-    React.createElement(App, { dogBreedsResource }),
+    React.createElement(App),
     {
-    onShellReady() {
-      res.statusCode = 200;
-      res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      pipe(res);
-    },
+      onShellReady() {
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        pipe(res);
+      },
     }
   );
 });
